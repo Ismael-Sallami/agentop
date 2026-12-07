@@ -1,0 +1,24 @@
+# Optional configuration. Paths support ~ expansion.
+# Set AGENTOP_CONFIG to load this file from another location.
+
+# Each existing directory becomes a separate Claude agent named from the
+# directory, for example "Claude (claude)".
+claude_dirs = ["~/.claude"]
+claude_snapshot = "~/.cache/claude-usage/latest.json"
+
+codex_dir = "~/.codex"
+gemini_dir = "~/.gemini"
+opencode_bin = "opencode"
+copilot_dir = "~/.copilot"
+copilot_monthly_credits = 200
+
+# Omit this key to disable the router. The default is disabled when the
+# directory does not exist. Router jobs use jobs/<job-id>/backends.log with
+# backend attempt lines `OK <backend> <s>s` or `FAIL <backend> ...` and a
+# final job status line containing `OK` or `FAIL`. Copilot credit usage is
+# read from lines such as `copilot: AI Credits X`. Cooldowns are files in
+# cooldown/<backend>.
+router_dir = "~/.cache/agy-delegate"
+
+# Process basenames detected in /proc for the En vuelo tab and --procs.
+process_names = ["claude", "copilot", "codex", "agy", "opencode", "gemini", "aider"]

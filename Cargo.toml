@@ -1,0 +1,21 @@
+[package]
+name = "agentop"
+version = "0.1.0"
+edition = "2021"
+description = "Panel de cuotas y procesos para agentes de programación en terminal"
+license = "MIT"
+repository = "https://github.com/Ismael-Sallami/agentop"
+keywords = ["agents", "terminal", "usage", "claude", "codex"]
+categories = ["command-line-utilities", "development-tools"]
+readme = "README.md"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+opt-level = 3
+strip = true

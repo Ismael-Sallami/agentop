@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - run: cargo build --release --target x86_64-unknown-linux-gnu
+      - name: Package binary
+        run: tar -czf "agentop-${GITHUB_REF_NAME}-x86_64-unknown-linux-gnu.tar.gz" -C target/x86_64-unknown-linux-gnu/release agentop
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: agentop-${{ github.ref_name }}-x86_64-unknown-linux-gnu.tar.gz
